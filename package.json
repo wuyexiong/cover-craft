@@ -1,0 +1,31 @@
+{
+  "name": "cover-craft",
+  "version": "1.0.0",
+  "description": "Programmable high-CTR social media cover & video thumbnail Agent Skill (12 Skeletons x 67 Skins = 804 combinations) with 4-platform safe-zone QA and mobile thumbnail compare wall.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wuyexiong/cover-craft.git"
+  },
+  "homepage": "https://github.com/wuyexiong/cover-craft#readme",
+  "keywords": [
+    "agent-skill",
+    "ai-skill",
+    "thumbnail",
+    "social-media-cover",
+    "youtube-thumbnail",
+    "bilibili",
+    "xiaohongshu",
+    "douyin",
+    "html-to-png",
+    "design-system"
+  ],
+  "scripts": {
+    "demo": "node skills/cover-craft/scripts/render.mjs --input skills/cover-craft/examples/demo-batch.json --out tmp/demo-out --strict",
+    "compare": "node skills/cover-craft/scripts/build-compare.mjs --dir tmp/demo-out --out tmp/demo-out/covers_compare.html"
+  },
+  "optionalDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

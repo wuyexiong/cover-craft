@@ -1,0 +1,31 @@
+{
+  "name": "cover-craft-demo-s06-t11",
+  "skeleton": "S06 (ui-arrow)",
+  "skin": "T11 (anodized-aluminum)",
+  "items": [
+    {
+      "variant": "s06_t11",
+      "format": "16x9",
+      "html": "s06-t11/cover_16x9_1920x1080.html",
+      "out": "cover_16x9_1920x1080.png"
+    },
+    {
+      "variant": "s06_t11",
+      "format": "4x3",
+      "html": "s06-t11/cover_4x3_1440x1080.html",
+      "out": "cover_4x3_1440x1080.png"
+    },
+    {
+      "variant": "s06_t11",
+      "format": "xhs",
+      "html": "s06-t11/cover_3x4_xiaohongshu_1242x1660.html",
+      "out": "cover_3x4_xiaohongshu_1242x1660.png"
+    },
+    {
+      "variant": "s06_t11",
+      "format": "douyin",
+      "html": "s06-t11/cover_3x4_douyin_1242x1660.html",
+      "out": "cover_3x4_douyin_1242x1660.png"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+SC:wght@900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1242px; height: 1660px; overflow: hidden; }
+  .canvas {
+    position: relative; width: 1242px; height: 1660px; overflow: hidden;
+    background: linear-gradient(155deg, #E6EAF0 0%, #CFD6E0 54%, #B2BBC7 100%);
+    font-family: 'Archivo Black', 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .brushed {
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 3px);
+  }
+
+  .badge {
+    position: absolute; top: 96px; left: 50%; transform: translateX(-50%); z-index: 6;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #F6F8FB 0%, #DCE2EB 100%);
+    border: 3px solid rgba(255,255,255,0.92);
+    border-radius: 18px; padding: 12px 34px;
+    font-size: 56px; font-weight: 900; color: #16181D;
+    box-shadow: 0 12px 26px rgba(15,23,42,0.18), inset 0 2px 0 #FFFFFF;
+  }
+  .badge .star { color: #FF4D00; }
+
+  .top-hook {
+    position: absolute; top: 236px; left: 416px; z-index: 6;
+    font-size: 166px; font-weight: 900; line-height: 1; letter-spacing: -2px;
+    color: #16181D; text-shadow: 0 3px 0 rgba(255,255,255,0.8);
+  }
+  .top-hook span { color: #E83C00; }
+
+  .window-wrap {
+    position: absolute; top: 472px; left: 94px; width: 1080px; height: 590px;
+    transform: rotate(-3deg); z-index: 3;
+    border-radius: 34px; padding: 16px;
+    background: linear-gradient(165deg, #2D333D 0%, #14181F 100%);
+    box-shadow: 0 32px 68px rgba(15,23,42,0.42), 0 4px 0 rgba(255,255,255,0.82);
+  }
+  .window-inner {
+    width: 100%; height: 100%; border-radius: 22px; overflow: hidden;
+    background: linear-gradient(160deg, #0D1015 0%, #05070A 100%);
+    box-shadow: inset 0 10px 28px rgba(0,0,0,0.92);
+    display: flex; flex-direction: column;
+  }
+  .win-bar {
+    height: 82px; background: #161B24; border-bottom: 2px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; padding: 0 28px; gap: 18px;
+  }
+  .dot { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .dot-r { background: #FF3B30; color: #4A0505; font-size: 24px; font-weight: 900; }
+  .dot-y { background: #FFBD2E; }
+  .dot-g { background: #27C93F; }
+  .win-pill { margin-left: 60px; width: 340px; height: 24px; border-radius: 99px; background: #0B0E14; border: 2px solid #2A3242; }
+  .win-body { flex: 1; display: grid; grid-template-columns: 210px 1fr; }
+  .sidebar { border-right: 2px solid rgba(255,255,255,0.07); padding: 30px 22px; display: flex; flex-direction: column; gap: 22px; }
+  .sbar { height: 20px; border-radius: 10px; background: #242C3A; }
+  .editor { padding: 36px 36px; display: flex; flex-direction: column; gap: 26px; }
+  .code-row { display: flex; gap: 16px; align-items: center; }
+  .bar { height: 24px; border-radius: 12px; }
+
+  .arrow-svg { position: absolute; inset: 0; pointer-events: none; z-index: 8; }
+
+  .payoff-card {
+    position: absolute; left: 102px; right: 102px; top: 928px; z-index: 9;
+    transform: rotate(1.5deg);
+    background: linear-gradient(180deg, #FF5C1A 0%, #DF3B00 100%);
+    border-top: 4px solid rgba(255,214,192,0.75);
+    border-bottom: 12px solid #8F2200;
+    border-radius: 30px; padding: 30px 38px 36px; text-align: center;
+    box-shadow: 0 30px 64px rgba(15,23,42,0.42);
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: #0D1015; color: #FFFFFF; border-radius: 14px;
+    padding: 8px 26px; font-size: 56px; font-weight: 900; margin-bottom: 18px;
+  }
+  .led { width: 18px; height: 18px; border-radius: 50%; background: #FF5C1A; box-shadow: 0 0 12px #FF5C1A; }
+  .payoff-main {
+    font-size: 138px; font-weight: 900; line-height: 1.08; color: #FFFFFF;
+    text-shadow: 0 4px 14px rgba(100,20,0,0.45);
+  }
+  .qmark { display: inline-block; margin-right: -0.22em; }
+
+  .footer-bar {
+    position: absolute; left: 102px; right: 102px; bottom: 96px; z-index: 8;
+    background: #12151C; color: #F1F5F9; border-radius: 20px; padding: 18px 28px;
+    text-align: center; font-size: 56px; font-weight: 900;
+    box-shadow: 0 14px 30px rgba(15,23,42,0.28);
+  }
+  .footer-bar span { color: #FF5C1A; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="brushed" data-cover-decor="true"></div>
+
+    <div class="badge" data-cover-block="true" data-cover-name="badge">开源 100K<span class="star">★</span> 源码实测</div>
+    <div class="top-hook" data-cover-block="true" data-cover-name="headline">点了<span>关闭</span></div>
+
+    <div class="window-wrap" data-cover-decor="true">
+      <div class="window-inner">
+        <div class="win-bar">
+          <div class="dot dot-r">×</div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <div class="win-pill"></div>
+        </div>
+        <div class="win-body">
+          <div class="sidebar">
+            <div class="sbar" style="width:82%;background:#333D4F;"></div>
+            <div class="sbar" style="width:65%;"></div>
+            <div class="sbar" style="width:74%;"></div>
+          </div>
+          <div class="editor">
+            <div class="code-row"><div class="bar" style="width:160px;background:#FF5C1A;"></div><div class="bar" style="width:240px;background:#E2E8F0;"></div></div>
+            <div class="code-row"><div class="bar" style="width:360px;background:#FF5C1A;"></div><div class="bar" style="width:140px;background:#CBD5E1;"></div></div>
+            <div class="code-row"><div class="bar" style="width:200px;background:#94A3B8;"></div><div class="bar" style="width:280px;background:#F8FAFC;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="arrow-svg" viewBox="0 0 1242 1660" data-cover-decor="true">
+      <defs>
+        <filter id="glow"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#FF3B00" flood-opacity="0.55"/></filter>
+      </defs>
+      <ellipse cx="148" cy="558" rx="48" ry="40" fill="none" stroke="#FF3B00" stroke-width="11" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M 398 352 C 266 360, 186 418, 160 502" fill="none" stroke="#FF3B00" stroke-width="14" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M 136 462 L 158 512 L 204 486" fill="none" stroke="#FF3B00" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    </svg>
+
+    <div class="payoff-card" data-cover-block="true" data-cover-name="payoff-card">
+      <div class="status-pill"><span class="led"></span>后台继续狂跑</div>
+      <div class="payoff-main">41款AI<br/>照样狂跑<span class="qmark">！</span></div>
+    </div>
+
+    <div class="footer-bar" data-cover-block="true" data-cover-name="footer"><span>★</span> Rust 独立守护 · 硬核拆解 <span>★</span></div>
+  </div>
+</body>
+</html>
