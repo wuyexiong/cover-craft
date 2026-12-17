@@ -1,9 +1,12 @@
 {
   "name": "cover-craft",
-  "version": "1.0.0",
-  "description": "Programmable high-CTR social media cover & video thumbnail Agent Skill (12 Skeletons x 67 Skins = 804 combinations) with 4-platform safe-zone QA and mobile thumbnail compare wall.",
+  "version": "2.1.0",
+  "description": "First-principles high-CTR multi-platform cover & packaging engine + Agent Skill (18 Skeletons x 67 Skins = 1,206 combinations) with 3-angle psychological triad, Title x Cover complementarity 9-point QA, zero-dep Chrome CDP, and mobile feed decision cockpit.",
   "type": "module",
   "license": "MIT",
+  "bin": {
+    "cover-craft": "./skills/cover-craft/scripts/cli.mjs"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/wuyexiong/cover-craft.git"
@@ -18,12 +21,15 @@
     "bilibili",
     "xiaohongshu",
     "douyin",
+    "wechat-channels",
     "html-to-png",
     "design-system"
   ],
   "scripts": {
-    "demo": "node skills/cover-craft/scripts/render.mjs --input skills/cover-craft/examples/demo-batch.json --out tmp/demo-out --strict",
-    "compare": "node skills/cover-craft/scripts/build-compare.mjs --dir tmp/demo-out --out tmp/demo-out/covers_compare.html"
+    "demo": "node skills/cover-craft/scripts/cli.mjs generate --spec skills/cover-craft/examples/demo-spec.json --out tmp/demo-v2 --strict --compare",
+    "demo:v1": "node skills/cover-craft/scripts/render.mjs --input skills/cover-craft/examples/demo-batch.json --out tmp/demo-out --strict",
+    "compare": "node skills/cover-craft/scripts/build-compare.mjs --dir tmp/demo-v2 --out tmp/demo-v2/covers_compare.html",
+    "catalog": "node skills/cover-craft/scripts/cli.mjs catalog"
   },
   "optionalDependencies": {
     "puppeteer-core": "^24.0.0"

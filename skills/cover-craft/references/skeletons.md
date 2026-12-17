@@ -1,8 +1,9 @@
-# 12 High-CTR Structural Skeletons (`S01`–`S12`)
+# 18 High-CTR Structural Skeletons (`S01`–`S18`)
 
-> **Core Principle**: In a 200px mobile feed, **structure determines ~70% of scroll-stopping CTR**. Pick the skeleton that best expresses your video's narrative tension first, then dress it in any of the 67 skins from [`skins.md`](skins.md).
+> **Core Principle**: In a 200px mobile feed, **structure, psychological angle & visual anchors determine ~70% of scroll-stopping CTR**. Pick the skeleton that best expresses your video's narrative tension first, then dress it in any of the 67 skins from [`skins.md`](skins.md).
 
-Visual preview of all 12 skeletons: [`../../assets/showcase/showcase_12_skeletons.jpg`](../../assets/showcase/showcase_12_skeletons.jpg)
+Visual preview of classic skeletons (`S01`–`S12`): [`../../assets/showcase/showcase_12_skeletons.jpg`](../../assets/showcase/showcase_12_skeletons.jpg)
+Visual preview of visual-anchor skeletons (`S13`–`S16`): [`../../assets/showcase/showcase_v2_visual_anchors.jpg`](../../assets/showcase/showcase_v2_visual_anchors.jpg)
 
 ---
 
@@ -181,4 +182,71 @@ Visual preview of all 12 skeletons: [`../../assets/showcase/showcase_12_skeleton
 - **4-Platform Adaptation**:
   - `16x9` / `4x3`: Full-width terminal frame ends `124–132px` above canvas bottom so BR duration zone sits cleanly in the outer dark margin.
   - `xhs`: Tall terminal window (`margin >= 88px`), wrapping `cmd_row` and `output_row` cleanly with giant type (`>= 54px`).
-  - `douyin`: Terminal frame strictly spans `Y: 176px – 1420px`, min font `>= 58px`, zero tiny prompt paths or fake log lines.
+  - `douyin`: Terminal frame strictly spans `Y: 206px – 1408px`, min font `>= 58px`, zero tiny prompt paths or fake log lines.
+
+---
+
+## `S13` · `vs-arena` — 双雄图标对决 (Giant Brand/Model Logo Clash)
+- **Visual Gravity**: Head-to-head duel arena featuring two oversized brand/model pedestals (`logo_a` vs `logo_b`) separated by a high-voltage circular `VS` clash emblem, crowned by a tension/payoff headline.
+- **Best Hooks**: Competitor showdowns (`Claude vs GPT`, `Cursor vs VS Code`, `Rust vs Go`), migration stories, head-to-head benchmarks.
+- **Content Slots**:
+  - `badge` (top pill, omitted on Douyin): `AI 编程巅峰对决`
+  - `hook_a` + `hook_b`: `谁才是真神？` + `实测直接封神！`
+  - `side_a`: `logo_a` (`vscode` / PNG path) + `label_a` (`传统插件`) + high-contrast failure pill `stat_a` (`关窗即断`)
+  - `side_b` (accent-bordered winner pedestal): `logo_b` (`claude` / PNG path) + `label_b` (`独立 Agent`) + bright winner pill `stat_b` (`10x 碾压`)
+- **4-Platform Adaptation**:
+  - `16x9` / `4x3`: Combined top headline + wide 2-pedestal arena clearing BR duration zone (`bottom >= 128px`).
+  - `xhs` / `douyin`: Top `hook_a` → side-by-side oversized icon pedestals with `VS` core → bottom tilted `hook_b` verdict slab.
+
+---
+
+## `S14` · `spotlight-portrait` — 主角人像气场封 (Creator Cutout & IP Hero)
+- **Visual Gravity**: Dedicated 42% hero stage for a real creator cutout PNG (`portrait_style: "cutout"`, rendered with glowing radial halo + rim drop-shadow) or editorial framed portrait (`portrait_style: "frame"`), paired with a giant 2-line kinetic headline and floating `hero_metric` seal.
+- **Best Hooks**: Personal hands-on reviews, founder interviews, opinionated tech essays, IP-driven YouTube / Bilibili / WeChat Channels channels.
+- **Content Slots**:
+  - `badge`: `深度实测 · 独家拆解`
+  - `hook_a` + tilted sticker `hook_b`: `用了一整周` + `彻底回不去了！`
+  - `portrait`: Local PNG/WebP cutout or photo path (falls back to stylized brand/creator emblem if omitted)
+  - `hero_metric` (overlapping tilted plaque): `省 90%`
+  - `proof_bar` (bottom pill, omitted on Douyin): `一人公司真实工作流`
+
+---
+
+## `S15` · `browser-zoom` — 真机截图放大镜 (Real UI Screenshot + Magnifier Loupe)
+- **Visual Gravity**: Clean dark browser/device frame displaying a real product `screenshot` (auto-embedded as data URI), overlaid by a `340–374px` illuminated circular **Magnifier Loupe** (`zoom_focus: { x, y, scale }` optical zoom crop OR giant `hero_metric` + `loupe_label` spotlight), anchored by `hook_a` above and `hook_b` sticker below.
+- **Best Hooks**: Real telemetry proofs, hidden product features, pricing/performance exposés, eliminating fake abstract UI mockups.
+- **Content Slots**:
+  - `hook_a` (`放大看{这个指标}`) + `badge` (`真机遥测抓包`)
+  - `screenshot` (optional local PNG/JPG capture) + `zoom_focus` (or `hero_metric` `12MB` + `loupe_label` `零驻留开销`)
+  - `hook_b` (bottom payoff slab): `内存直降 90%！`
+
+---
+
+## `S16` · `tier-podium` — 封神榜阶梯评级 (S / A / B Icon Tier List)
+- **Visual Gravity**: Instant-click `S / A / B` horizontal tier board with vivid color-coded rank headers (`S` Crimson, `A` Amber, `B` Slate), oversized brand icon + name chips (`>= 56px` text — zero tiny tier thumbnails!), and a breakout winner stamp on the `S` row.
+- **Best Hooks**: Annual/quarterly tool rankings, multi-product selection teardowns, ecosystem roundups on Bilibili, YouTube & Xiaohongshu.
+- **Content Slots**:
+  - `hook_a` + `hook_b` (`AI工具大洗牌` + `黑马断层第一！`) + `badge` (`2026 实测封神榜`)
+  - `tier_s`, `tier_a`, `tier_b`: Arrays of `{ icon, label }` chips + `hero_metric` (`断层第一`) winner tag.
+
+---
+
+## `S17` · `icon-crisis` — 巨物图腾冲击封 (Fireship / MKBHD 0–4 Word Minimalist Totem)
+- **Visual Gravity**: Ultra-minimalist YouTube/developer composition (`<= 3` visual chunks, `< 9u` copy density). One monumental `400–450px` hero totem (`logo`) dominates center stage with a dramatic state signal (`totem_state`: `"crisis"` crimson diagonal slash + alert halo, `"crown"` gold `#1` aura, or `"bolt"` breakthrough aura), paired with 1 oversized 1–4 word punchline (or `zero_text: true` pure visual totem).
+- **Best Hooks**: `"loss"` (Loss-Aversion / Stop Using X) or `"authority"` angles on YouTube, X, and developer feeds; legible down to `120px` sidebar thumbnails.
+- **Content Slots**:
+  - `logo`: Primary brand/tool emblem (`vscode`, `react`, `docker`, `openai`, or local PNG)
+  - `totem_state`: `"crisis"` (default) | `"crown"` | `"bolt"`
+  - `status_tag` / `hero_metric` (tilted corner stamp): `淘汰？` / `STOP!` / `封神 #1`
+  - `hook_b` (single giant punchline): `别再硬扛！` / `IT'S OVER`
+
+---
+
+## `S18` · `cliff-curve` — 断崖曲线反差封 (100x Magnitude Cliff Drop / Rocket Spike)
+- **Visual Gravity**: Pure pre-attentive geometry exploiting MrBeast's `100x` Magnitude Principle. A glowing `20px`-wide vector telemetry curve plunges off a vertical cliff (`curve_dir: "crash"`, e.g. cost/memory/latency drop `4.2GB → 12MB`) or erupts vertically (`curve_dir: "spike"`, e.g. `1x → 10x`), anchored by just 2 giant before/after stat pills and 1 concise headline (zero tiny axis labels).
+- **Best Hooks**: `"magnitude"` angle — dramatic cost cuts (`$200 → $0`), memory/latency collapses, benchmark speedups, market crashes/surges.
+- **Content Slots**:
+  - `hook_b` (`内存{暴降 99%！}`) + optional `logo` (`rust`)
+  - `curve_dir`: `"crash"` | `"spike"` (auto-inferred from copy if omitted)
+  - `stat_a` (baseline anchor): `之前 4.2GB` / `$200/月`
+  - `hero_metric` / `stat_b` (knockout result): `12MB` / `$0` / `10x`

@@ -4,14 +4,15 @@ Every cover rendered with `cover-craft` MUST satisfy these exact pixel dimension
 
 ---
 
-## 1. Four Standard Output Formats
+## 1. Five Supported Output Formats
 
 | Format Key | Target Platforms | Resolution | Safe-Zone Exclusion | Headline Range | Absolute Min Font Size |
 | :--- | :--- | :---: | :--- | :---: | :---: |
-| **`16x9`** | YouTube, Bilibili landscape, X / Twitter, WeChat Channels landscape | `1920 × 1080` | **Bottom-Right `250 × 110px`** strictly empty (duration timestamp) | `156px – 208px` | **`>= 52px`** |
-| **`4x3`** | Bilibili mobile/desktop feed | `1440 × 1080` | **Bottom-Right `260 × 110px`** strictly empty; bottom module left-aligned (`width <= 1030px`) or bottom padding `>= 124px` | `144px – 184px` | **`>= 52px`** |
-| **`xhs`** | Xiaohongshu (小红书) 3:4 feed | `1242 × 1660` | **All 4 sides `>= 84px`** (`90px+` recommended for decorative borders / rotated cards); bottom anchor pill allowed inside safe box | `150px – 184px` | **`>= 54px`** |
-| **`douyin`** | Douyin (抖音) profile grid, search & feed | `1242 × 1660` | **Top `>= 158px`** (rec `174px`) AND **Bottom `>= 218px`** (rec `236–244px`) strictly empty; left/right `>= 84px`; remove bottom footer strip | `156px – 192px` | **`>= 58px`** |
+| **`16x9`** | YouTube, Bilibili landscape, X / Twitter, WeChat Channels landscape | `1920 × 1080` | **Bottom-Right `250 × 110px`** strictly empty (duration timestamp) | `136px – 208px` | **`>= 52px`** |
+| **`4x3`** | Bilibili mobile/desktop feed | `1440 × 1080` | **Bottom-Right `260 × 110px`** strictly empty; bottom module left-aligned (`width <= 1120px`) or bottom padding `>= 126px` | `124px – 184px` | **`>= 52px`** |
+| **`xhs`** | Xiaohongshu (小红书) 3:4 feed | `1242 × 1660` | **All 4 sides `>= 84px`** (`100px+` recommended for rotated cards); bottom anchor pill allowed inside safe box | `132px – 184px` | **`>= 54px`** |
+| **`douyin`** | Douyin (抖音) profile grid, search & feed | `1242 × 1660` | **Top `>= 158px`** (rec `206px`) AND **Bottom `>= 218px`** (rec `252px`) strictly empty; left/right `>= 84px`; remove bottom footer strip | `136px – 192px` | **`>= 58px`** |
+| **`wechat`** *(opt-in)* | WeChat Channels (微信视频号) 6:7 portrait feed | `1080 × 1260` | **Top `>= 76px`, Bottom `>= 92px`, Left/Right `>= 68px`** | `120px – 168px` | **`>= 52px`** |
 
 > **Why these exact numbers?**
 > - YouTube & Bilibili place opaque duration badges in the bottom-right corner (`~240×95px` scaled to 1080p).
@@ -48,15 +49,21 @@ On a mobile feed, a cover is often rendered at **180px–240px wide** (~10%–14
 
 ---
 
-## 4. Automated QA Audit Criteria (`scripts/render.mjs`)
+## 4. 9-Point Forensic QA Audit Criteria (`scripts/render.mjs`)
 
-For every rendered cover, `render.mjs` runs an in-page DOM + SVG inspection before saving the PNG:
+For every rendered cover, `render.mjs` runs an in-page DOM + SVG inspection (via Playwright, Puppeteer, or zero-dependency Native Chrome CDP) before saving the PNG:
 
-1. **Font Readiness**: Awaits `document.fonts.ready` and verifies zero broken `<img>` elements.
-2. **Minimum Computed Font Size**: Walks every visible element holding non-empty text (both HTML nodes and SVG `<text>` / `<tspan>`) and multiplies `getComputedStyle(el).fontSize` by any CSS/SVG visual scale factor. Fails if `< floor` (`52` / `54` / `58`).
-3. **Safe-Zone Collision Check**: Measures transformed `getBoundingClientRect()` of all semantic elements (text containers, badges, cards, non-decor foreground blocks — skipping elements marked `data-cover-decor="true"`):
-   - **`16x9`**: Fails if any semantic box intersects `[1670..1920, 970..1080]`.
-   - **`4x3`**: Fails if any semantic box intersects `[1180..1440, 970..1080]`.
-   - **`xhs`**: Fails if any semantic text/card box has `left < 80`, `right > 1162`, `top < 80`, or `bottom > 1580` (with strict target `>= 84px`).
-   - **`douyin`**: Fails if any semantic text/card box has `top < 158`, `bottom > 1442` (`1660 - 218`), `left < 80`, or `right > 1162`.
-4. **Overflow / Clipping Check**: Fails if any text element extends outside the viewport (`< 0` or `> width`/`height`).
+1. **Font & Asset Readiness**: Settles fonts, verifies zero broken `<img>` elements (`naturalWidth === 0`), and executes `[data-autofit]` + `[data-safe-clamp]` runtime layout guards.
+2. **Minimum Computed Font Size**: Walks every visible DOM text node and SVG `<text>` node, multiplying computed `fontSize` by cumulative CSS/SVG matrix scale. Fails if `< floor` (`52` / `54` / `58px`).
+3. **Safe-Zone Collision & Viewport Clipping**: Measures transformed `getBoundingClientRect()` of all visible text ranges, SVG text, and `[data-cover-block="true"]` blocks (skipping `data-cover-decor="true"`):
+   - **`16x9`**: Fails if intersecting `[1670..1920, 970..1080]`.
+   - **`4x3`**: Fails if intersecting `[1180..1440, 970..1080]`.
+   - **`xhs`**: Fails if `left < 80`, `right > 1162`, `top < 80`, or `bottom > 1580`.
+   - **`douyin`**: Fails if `top < 158`, `bottom > 1442` (`1660 - 218`), `left < 80`, or `right > 1162`.
+   - **`wechat`**: Fails if `top < 76`, `bottom > 1168`, `left < 68`, or `right > 1012`.
+4. **Container Text Overflow (`text_overflow`)**: Detects text clipped inside `overflow: hidden` / `clip` cards or badges (accounting for trailing full-width punctuation optical trim).
+5. **Pairwise Text Collision (`text_overlap`)**: Detects accidental overlapping bounding boxes (>18% intersection) between distinct visible text nodes outside intentional Z-depth cascade layers.
+6. **WCAG Luminance Contrast (`low_contrast`)**: Computes foreground-vs-surface contrast ratio across solid fills, CSS gradient stops, and protective text shadows, flagging low-contrast combinations (`< 2.45:1` display / `< 2.95:1` badges).
+7. **Copy Budget & Platform-Safe Wording (`copy_budget_exceeded` / `sensitive_word`)**: Audits total CJK/word density and flags feed-throttled violent trigger words (`杀死`, `暴死`, `血洗`, etc.).
+8. **Offline Typography Mode Telemetry (`fontMode`)**: Reports whether native 900 heavy glyphs or offline optical stroke reinforcement (`local-synth-900`) rendered the canvas.
+9. **First-Principles Title × Cover Complementarity (`title_parrot`)**: Audits CJK 2-gram & word overlap against `videoTitle`, warning at `>= 52%` overlap and failing `--strict` at `>= 78%` verbatim parroting so the cover and title maintain an open curiosity loop (`>= 65%` Title Synergy target).

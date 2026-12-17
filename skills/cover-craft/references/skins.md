@@ -1,6 +1,6 @@
 # 67 Curated Visual Skins (`T01`–`T67`)
 
-> **How Skin Fusion Works**: Any skin (`T01`–`T67`) can be applied to any structural skeleton (`S01`–`S12`) for **804 programmable combinations**. Keep 100% of the skeleton's layout geometry and safe zones; replace the background, surface material, borders, shadows, typography palette, and decorative accents with the skin's tokens below.
+> **How Skin Fusion Works**: Any skin (`T01`–`T67`) can be applied to any structural skeleton (`S01`–`S18`) for **1,206 programmable combinations**. Keep 100% of the skeleton's layout geometry and safe zones; replace the background, surface material, borders, shadows, typography palette, and decorative accents with the skin's tokens below (codified programmatically in [`../engine/skins.mjs`](../engine/skins.mjs)).
 
 Visual index of all 67 skins: [`../../assets/showcase/showcase_67_skins.jpg`](../../assets/showcase/showcase_67_skins.jpg)
 Cross-skin fusion showcase (`S06 × T61/T11/T05/T47`): [`../../assets/showcase/showcase_fusion_magic.jpg`](../../assets/showcase/showcase_fusion_magic.jpg)
